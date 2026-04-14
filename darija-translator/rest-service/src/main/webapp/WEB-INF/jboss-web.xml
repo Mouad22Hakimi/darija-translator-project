@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  jboss-web.xml — WildFly-specific deployment descriptor
+  (Use this INSTEAD of glassfish-web.xml if deploying to WildFly)
+
+  Maps the security role "translator" used in @RolesAllowed and web.xml
+  to the actual security domain configured in WildFly.
+
+  WildFly uses "other" as the default security domain, which delegates
+  to its ApplicationRealm (file-based user store at standalone/configuration/application-users.properties)
+-->
+<jboss-web xmlns="http://www.jboss.com/xml/ns/javaee"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.jboss.com/xml/ns/javaee
+                               http://www.jboss.org/j2ee/schema/jboss-web_7_2.xsd">
+
+    <!-- Use WildFly's default "other" security domain -->
+    <security-domain>other</security-domain>
+
+    <security-role>
+        <role-name>translator</role-name>
+    </security-role>
+
+</jboss-web>

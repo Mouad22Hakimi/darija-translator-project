@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!--
+        BASIC AUTHENTICATION SETUP
+        ══════════════════════════════════════════════════════════════
+        Jakarta Authentication Specification (formerly JASPIC / JAAS)
+
+        Concept: Basic Auth sends credentials as Base64(username:password)
+        in the "Authorization" HTTP header.
+
+        Header example:
+          Authorization: Basic dHJhbnNsYXRvcjpwYXNzMTIz
+          (decodes to "translator:pass123")
+
+        The server decodes, verifies against its user store,
+        and grants access if the user is in the required role.
+
+        For production use: Token-based auth (JWT) or OAuth2 is preferred.
+        Basic Auth is used here as specified in the project requirements.
+        ══════════════════════════════════════════════════════════════
+    -->
+
+    <display-name>Darija Translator REST Service</display-name>
+
+    <!-- Security Constraint: protect all /api/* endpoints -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Translation API</web-resource-name>
+            <url-pattern>/api/translate</url-pattern>
+            <http-method>POST</http-method>
+        </web-resource-collection>
+        <auth-constraint>
+            <!-- Only users with role "translator" can access -->
+            <role-name>translator</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- Declare the authentication method: BASIC -->
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>DarijaTranslatorRealm</realm-name>
+    </login-config>
+
+    <!-- Declare the security roles used in @RolesAllowed -->
+    <security-role>
+        <role-name>translator</role-name>
+    </security-role>
+
+</web-app>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN"
+    "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<glassfish-web-app error-url="">
+    <!--
+        This file maps the role "translator" to the actual group in
+        Payara's/GlassFish's user realm.
+
+        Steps to add a user in Payara Admin Console:
+        1. Open http://localhost:4848
+        2. Navigate: Configurations → server-config → Security → Realms → file
+        3. Click "Manage Users"
+        4. Add user: username=translator, password=pass123, group=translator
+        OR use the CLI:
+           asadmin create-file-user --groups translator --authrealmname file translator
+    -->
+    <security-role-mapping>
+        <role-name>translator</role-name>
+        <group-name>translator</group-name>
+    </security-role-mapping>
+</glassfish-web-app>

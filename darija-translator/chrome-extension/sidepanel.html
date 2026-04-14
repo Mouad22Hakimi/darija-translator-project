@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darija Translator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #2d3748;
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2b6cb0;
+        }
+
+        .flag { font-size: 22px; }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 90px;
+            background: white;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus { border-color: #4299e1; }
+
+        .btn {
+            width: 100%;
+            padding: 11px;
+            background: #2b6cb0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background: #2c5282; }
+        .btn:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        .result-box {
+            background: white;
+            border: 1.5px solid #bee3f8;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 16px;
+            font-size: 16px;
+            line-height: 1.7;
+            direction: auto;  /* auto-detect RTL for Arabic script */
+            display: none;
+        }
+
+        .result-box.visible { display: block; }
+
+        .meta {
+            font-size: 11px;
+            color: #a0aec0;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        .error {
+            background: #fff5f5;
+            border-color: #fed7d7;
+            color: #c53030;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .credentials {
+            margin-top: 16px;
+            padding: 12px;
+            background: #fffbea;
+            border-radius: 8px;
+            border: 1px solid #f6e05e;
+        }
+
+        .credentials summary {
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #744210;
+        }
+
+        .cred-field {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .cred-field input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="flag">🇲🇦</span>
+    <h1>Darija Translator</h1>
+</header>
+
+<label for="inputText">Text to translate</label>
+<textarea id="inputText" placeholder="Type or paste text here..."></textarea>
+
+<!-- Credentials panel -->
+<details class="credentials">
+    <summary>⚙ API Credentials (Basic Auth)</summary>
+    <div class="cred-field">
+        <input type="text" id="username" placeholder="Username" value="translator">
+        <input type="password" id="password" placeholder="Password" value="pass123">
+    </div>
+    <div class="cred-field">
+        <input type="text" id="serverUrl"
+               placeholder="Server URL"
+               value="http://localhost:8080/darija-translator/api/translate"
+               style="flex:1">
+    </div>
+</details>
+
+<button class="btn" id="translateBtn" onclick="doTranslate()">
+    Translate to Darija 🇲🇦
+</button>
+
+<div class="result-box" id="resultBox"></div>
+<div class="meta" id="metaText"></div>
+
+<script src="sidepanel.js"></script>
+</body>
+</html>
